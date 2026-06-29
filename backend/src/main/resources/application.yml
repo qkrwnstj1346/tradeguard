@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: tradeguard-backend
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/tradeguard?serverTimezone=Asia/Seoul&characterEncoding=UTF-8
+    username: tradeguard_user
+    password: tradeguard_password
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+        highlight_sql: true
+    open-in-view: false
+
+server:
+  port: 8080
+
+logging:
+  level:
+    org.hibernate.SQL: debug

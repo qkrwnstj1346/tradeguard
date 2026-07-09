@@ -14,10 +14,12 @@ public class AuthService {
 
 	private final UserRepository userRepository;
 	private final PasswordEncoder passwordEncoder;
+	private final JwtTokenProvider jwtTokenProvider;
 
-	public AuthService(UserRepository userRepository, PasswordEncoder passwordEncoder) {
+	public AuthService(UserRepository userRepository, PasswordEncoder passwordEncoder, JwtTokenProvider jwtTokenProvider) {
 		this.userRepository = userRepository;
 		this.passwordEncoder = passwordEncoder;
+		this.jwtTokenProvider = jwtTokenProvider;
 	}
 
 	@Transactional
@@ -42,6 +44,8 @@ public class AuthService {
 			throw new BusinessException(ErrorCode.INVALID_LOGIN_CREDENTIALS);
 		}
 
-		return LoginResponse.from(user);
+		String accessToken = jwtTokenProvider.createAccessToken(user);
+
+		return LoginResponse.from(user, accessToken);
 	}
 }

@@ -5,6 +5,7 @@ import org.springframework.http.HttpStatus;
 public enum ErrorCode {
 
 	DUPLICATE_EMAIL("USER_409", "Email already exists.", HttpStatus.CONFLICT),
+	INVALID_LOGIN_CREDENTIALS("AUTH_401", "Invalid email or password.", HttpStatus.UNAUTHORIZED),
 	INVALID_INPUT_VALUE("COMMON_400", "Invalid input value.", HttpStatus.BAD_REQUEST),
 	INTERNAL_SERVER_ERROR("COMMON_500", "Internal server error.", HttpStatus.INTERNAL_SERVER_ERROR);
 

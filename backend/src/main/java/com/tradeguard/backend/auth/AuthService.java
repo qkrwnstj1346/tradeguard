@@ -32,4 +32,16 @@ public class AuthService {
 
 		return SignupResponse.from(savedUser);
 	}
+
+	@Transactional(readOnly = true)
+	public LoginResponse login(LoginRequest request) {
+		User user = userRepository.findByEmail(request.email())
+				.orElseThrow(() -> new BusinessException(ErrorCode.INVALID_LOGIN_CREDENTIALS));
+
+		if (!passwordEncoder.matches(request.password(), user.getPassword())) {
+			throw new BusinessException(ErrorCode.INVALID_LOGIN_CREDENTIALS);
+		}
+
+		return LoginResponse.from(user);
+	}
 }

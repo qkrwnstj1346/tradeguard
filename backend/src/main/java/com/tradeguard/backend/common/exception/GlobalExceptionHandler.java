@@ -17,7 +17,7 @@ public class GlobalExceptionHandler {
 		ErrorCode errorCode = exception.getErrorCode();
 		ErrorResponse response = ErrorResponse.of(errorCode.getCode(), errorCode.getMessage());
 
-		return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
+		return ResponseEntity.status(errorCode.getHttpStatus()).body(response);
 	}
 
 	@ExceptionHandler(MethodArgumentNotValidException.class)

@@ -23,3 +23,8 @@ server:
 logging:
   level:
     org.hibernate.SQL: debug
+
+tradeguard:
+  jwt:
+    secret: ${JWT_SECRET:tradeguard-local-dev-secret-key-for-development-only-32bytes}
+    access-token-expiration-minutes: 60
